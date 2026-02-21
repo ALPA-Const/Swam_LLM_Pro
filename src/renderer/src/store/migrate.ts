@@ -3244,7 +3244,20 @@ const migrateConfig = {
       logger.error('migrate 198 error', error as Error)
       return state
     }
-  }
+  },
+  '199': (state: RootState) => {
+    try {
+      addShortcuts(
+        state,
+        ['switch_next_topic', 'switch_prev_topic', 'switch_next_assistant', 'switch_prev_assistant'],
+        'toggle_show_topics'
+      )
+      logger.info('migrate 199 success')
+      return state
+    } catch (error) {
+      logger.error('migrate 199 error', error as Error)
+      return state
+    }
 }
 
 // 注意：添加新迁移时，记得同时更新 persistReducer
